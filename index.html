@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Kisah Bruhh - Perjalanan Hidup yang Nyata</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Georgia', serif;
+            transition: background 0.5s ease;
+            padding: 12px;
+            min-height: 100vh;
+        }
+
+        body.bab1 { background: #2c2c2c; }
+        body.bab2 { background: #f5e6d3; }
+        body.bab3 { background: #2c3e50; }
+        body.bab4 { background: #d4e6d4; }
+        body.bab5 { background: #fdf5e6; }
+
+        .book-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: background 0.3s ease;
+        }
+
+        .bab1 .book-container { background: #3a3a3a; color: #eee; }
+        .bab2 .book-container { background: #fffaf5; color: #3e2723; }
+        .bab3 .book-container { background: #34495e; color: #ecf0f1; }
+        .bab4 .book-container { background: #e8f5e8; color: #2e5c2e; }
+        .bab5 .book-container { background: #fff8f0; color: #5a3e2b; }
+
+        /* ============ INTRO STYLE ============ */
+        .intro-container {
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .intro-container h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .intro-container .quote-intro {
+            font-size: 1.2rem;
+            font-style: italic;
+            max-width: 400px;
+            margin: 20px auto;
+            line-height: 1.6;
+            border-left: 3px solid rgba(255,255,255,0.5);
+            border-right: 3px solid rgba(255,255,255,0.5);
+            padding: 10px 20px;
+        }
+        .intro-container .start-btn {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .intro-container .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .intro-container .start-btn:active {
+            transform: scale(0.98);
+        }
+        .intro-container .author-intro {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .story-title {
+            padding: 28px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+        .story-title h1 { font-size: 1.6rem; letter-spacing: 1px; }
+        .story-title .sub { font-style: italic; font-size: 0.8rem; margin-top: 6px; opacity: 0.8; }
+        .story-title .author { font-size: 0.7rem; margin-top: 10px; opacity: 0.7; }
+
+        .chapter-tabs {
+            display: flex;
+            background: rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 8px 12px;
+            gap: 8px;
+        }
+        .chapter-tab {
+            padding: 10px 18px;
+            background: none;
+            border: none;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .chapter-tab.active { background: rgba(0,0,0,0.15); transform: scale(0.98); }
+
+        .book-page {
+            padding: 24px 20px;
+            min-height: 500px;
+            line-height: 1.7;
+        }
+        .book-page h2 {
+            font-size: 1.3rem;
+            border-left: 4px solid;
+            padding-left: 14px;
+            margin-bottom: 20px;
+        }
+        .book-page p {
+            margin-bottom: 16px;
+            text-align: justify;
+            font-size: 1rem;
+        }
+        .quote {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 14px 18px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0 20px;
+            gap: 15px;
+        }
+        .nav-btn {
+            flex: 1;
+            background: rgba(0,0,0,0.1);
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { transform: scale(1.02); background: rgba(0,0,0,0.2); }
+        .nav-btn:active { transform: scale(0.98); }
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            padding: 16px;
+            text-align: center;
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Sembunyikan konten utama saat intro */
+        .main-content {
+            display: none;
+        }
+        .main-content.show {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .book-page { padding: 20px 14px; }
+            .chapter-tab { padding: 6px 12px; font-size: 0.7rem; }
+            .story-title h1 { font-size: 1.3rem; }
+            .nav-btn { padding: 10px; font-size: 0.8rem; }
+            .intro-container h1 { font-size: 1.5rem; }
+            .intro-container .quote-intro { font-size: 1rem; }
+        }
+
+        @keyframes fadePage {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-animate { animation: fadePage 0.3s ease; }
+    </style>
+</head>
+<body>
+
+<div class="book-container" id="bookContainer">
+    <!-- INTRO SECTION -->
+    <div id="introSection" class="intro-container">
+        <h1>🌤️ Kisah Bruhh</h1>
+        <div class="quote-intro">
+            "Langit tak pernah salah memilih warna. Entah itu abu-abu, jingga, atau biru. Semua warna punya waktunya."
+        </div>
+        <div class="quote-intro" style="font-size: 0.9rem; border: none;">
+            Sebuah perjalanan tentang luka, kehilangan, dan perlahan menemukan damai.
+        </div>
+        <button class="start-btn" id="startBtn">🚀 Mulai Perjalanan</button>
+        <div class="author-intro">
+            ✍️ Kisah nyata — Bruhh
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT (awal disembunyikan) -->
+    <div id="mainContent" class="main-content">
+        <div class="story-title">
+            <h1>🌤️ Kisah Bruhh</h1>
+            <div class="sub">"Langit tak pernah salah memilih warna"</div>
+            <div class="author">✍️ Kisah nyata — Bruhh</div>
+        </div>
+
+        <div class="chapter-tabs" id="chapterTabs">
+            <button class="chapter-tab" data-chapter="1">📖 Bab 1 • 8 Bulan</button>
+            <button class="chapter-tab" data-chapter="2">📖 Bab 2 • Nenek & Tante</button>
+            <button class="chapter-tab" data-chapter="3">📖 Bab 3 • Cinta Pertama</button>
+            <button class="chapter-tab" data-chapter="4">📖 Bab 4 • Luka yang Sembuh</button>
+            <button class="chapter-tab" data-chapter="5">📖 Bab 5 • Langit Baru</button>
+        </div>
+
+        <div class="book-page" id="bookPage"></div>
+
+        <div class="footer">
+            dibuat dengan 💙 oleh Bruhh — kisah yang nyata, dari hati ke hati
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== KONTEN CERITA ====================
+    const chapters = {
+        1: {
+            title: "Bab 1: Ketika Usia Masih 8 Bulan",
+            content: `
+                <p><strong>Langit hari itu mendung. Atau mungkin cerah. Tidak ada yang benar-benar mengingat. Yang diingat hanyalah sepasang manusia yang memilih berpisah, sementara seorang bayi yang baru delapan bulan belum mengerti apa-apa.</strong></p>
+                
+                <p>Mereka bilang, anak seusia 8 bulan belum bisa mengingat apa pun. Yang diingat hanyalah sentuhan hangat, suara lembut, atau mungkin rasa lapar dan kantuk. Tapi Bruhh — tumbuh dengan luka yang tidak dia sadari.</p>
+                
+                <p>Perceraian itu terjadi begitu saja. Ayahnya pergi membawa koper kecil. Ibunya menangis di kamar. Bruhh tertidur di pangkuan neneknya, tidak tahu bahwa hari itu adalah hari terakhir dia melihat ayah dan ibunya di ruangan yang sama.</p>
+                
+                <p>"Ayah pergi ke mana, Nek?" bertanya Bruhh saat usianya 4 tahun dan mulai bisa merangkai kata.</p>
+                
+                <p>"Kerja jauh, Nak," jawab nenek sambil mengusap kepalanya.</p>
+                
+                <p>"Kapan pulang?"</p>
+                
+                <p>Nenek terdiam. Bibirnya bergetar. "Nanti. Kalau sudah besar nanti."</p>
+                
+                <p>Bruhh tidak tahu bahwa "nanti" itu tidak pernah datang.</p>
+                
+                <div class="quote">"Ada luka yang tidak terlihat. Luka karena ditinggal. Luka karena tidak pernah punya kesempatan untuk dicintai oleh dua orang yang seharusnya menjadi rumah pertama dalam hidupmu."</div>
+                
+                <p>Rumah itu sunyi tanpa ayah. Suara TV mengisi kekosongan. Ibunya bekerja dari pagi hingga malam, meninggalkan Bruhh di pangkuan nenek dan tante-tantenya.</p>
+                
+                <p>Bruhh tumbuh tanpa figur ayah. Dia belajar mengayuh sepeda tanpa ada yang memegang stang dari belakang. Dia belajar berenang di sungai belakang rumah sambil diam-diam menahan tangis saat kakinya keram.</p>
+                
+                <p>"Kenapa nggak ada yang ngajarin aku?" batinnya suatu hari. Tapi dia tidak pernah bertanya. Karena dia takut jawabannya akan menyakiti.</p>
+                
+                <p>Suatu malam, saat usianya 12 tahun, Bruhh nekat mencari nomor telepon ayahnya. Dia menekan tombol panggil dengan tangan gemetar. Suara di ujung sana terdengar asing.</p>
+                
+                <p>"Halo?" suara itu berat. Dewasa. Tidak ramah.</p>
+                
+                <p>"Pa... Pak... ini Bruhh."</p>
+                
+                <p>Diam. Lalu suara itu berkata, "Oh. Kamu. Ada apa?"</p>
+                
+                <p>Bruhh membeku. <em>Ada apa?</em> Dia tidak tahu. Dia hanya ingin mendengar suara ayahnya. Hanya ingin merasa bahwa dia punya ayah seperti anak-anak lain.</p>
+                
+                <p>"Enggak... enggak apa-apa, Pak," jawab Bruhh akhirnya. Lalu dia matikan telepon. Air matanya jatuh. Untuk pertama kalinya, dia sadar bahwa ayahnya bukan sekadar "pergi kerja". Ayahnya memilih untuk pergi.</p>
+                
+                <p>Sejak saat itu, Bruhh berhenti mencari. Dia belajar bahwa tidak semua pertanyaan perlu dijawab. Tidak semua luka perlu diungkit. Dia tumbuh dengan keyakinan: <strong>"Aku hanya punya diriku sendiri. Dan itu cukup."</strong></p>
+            `
+        },
+        2: {
+            title: "Bab 2: Tumbuh di Pelukan Nenek & Tante",
+            content: `
+                <p><strong>Jika ada yang disebut surga, bagi Bruhh surga itu bernama pelukan nenek dan tawa tante-tantenya.</strong></p>
+                
+                <p>Nenek adalah perempuan paling kuat yang pernah Bruhh kenal. Jandanya sejak usia 40 tahun. Membesarkan 5 anak sendirian. Rumahnya sederhana, berdinding papan, berlantai tanah, tapi selalu hangat.</p>
+                
+                <p>"Bruhh, makan dulu! Kamu kurusan!" teriak nenek setiap kali Bruhh pulang sekolah. Dan Bruhh akan duduk di kursi kayu yang sudah lapuk, menyantap nasi dengan lauk seadanya, tapi merasa seperti sedang makan di restoran bintang lima. Karena nenek memasak dengan cinta. Dan cinta tidak pernah terasa murahan.</p>
+                
+                <p>Tante-tantenya adalah pelindung. Tante Ida yang cerewet tapi selalu mengingatkan Bruhh untuk mandi sebelum maghrib. Tanti Tika yang galak tapi diam-diam menyisihkan uang jajan untuk membelikan Bruhh buku gambar. Tante Dewi yang paling muda, yang sering mengajak Bruhh jalan-jalan dan bercerita tentang masa kecilnya.</p>
+                
+                <div class="quote">"Aku juga tumbuh tanpa ayah, Bh," kata Tante Dewi suatu hari. "Dan lihat aku sekarang. Aku baik-baik saja. Kamu juga akan baik-baik saja."</div>
+                
+                <p>Bruhh tidak langsung percaya. Tapi di matanya, Tante Dewi memang terlihat baik-baik saja. Menjadi guru. Disayang murid-murid. Tersenyum tulus. Mungkin dia bisa seperti itu suatu hari nanti.</p>
+                
+                <p>Rumah nenek adalah markas kecil tempat semua luka dirawat, bukan dilupakan. Saat Bruhh menangis karena di-bully temannya karena "anak tanpa ayah", nenek memeluknya erat.</p>
+                
+                <p>"Biar mereka bilang apa, Nak. Kamu punya kami. Ayah boleh pergi, tapi Tuhan tidak pernah meninggalkanmu."</p>
+                
+                <p>Tante Ida menyelipkan uang saku ekstra ke saku seragam Bruhh. Tanti Tika mengantarnya ke sekolah dengan sepeda butut, menunggu sampai bel berbunyi. Tante Dewi menulis surat untuk gurunya agar melindungi Bruhh.</p>
+                
+                <p>Mereka adalah benteng. Mereka adalah rumah. Dan Bruhh, tanpa sadar, sedang dibesarkan oleh perempuan-perempuan hebat.</p>
+                
+                <p>Saat SMA, Bruhh mulai bekerja paruh waktu. Bukan karena nenek tidak punya uang. Tapi karena dia ingin membantu.</p>
+                
+                <p>"Kamu nggak usah kerja, Bh. Fokus sekolah aja," kata nenek.</p>
+                
+                <p>"Aku mau, Nek. Biar nggak jadi beban."</p>
+                
+                <p>Nenek menangis. Bukan karena sedih. Tapi karena bangga. Anak yang ditinggal ayahnya sejak 8 bulan itu tumbuh menjadi laki-laki yang bertanggung jawab.</p>
+                
+                <p>Malam itu, Bruhh berdoa: "Terima kasih, Tuhan, karena memberiku nenek dan tante-tante terbaik di dunia."</p>
+            `
+        },
+        3: {
+            title: "Bab 3: Cinta Pertama yang Pergi",
+            content: `
+                <p><strong>Ada cinta yang datang seperti angin musim semi — hangat, lembut, tapi cepat berlalu. Dan meninggalkan luka yang tidak pernah benar-benar sembuh.</strong></p>
+                
+                <p>Namanya Sari. Bruhh bertemu dengannya di perpustakaan sekolah saat SMA. Sari duduk di pojok, membaca novel tua dengan sampul yang sudah robek. Matanya fokus. Sesekali dia tersenyum sendiri. Bruhh tidak tahu kenapa, tapi dadanya berdebar.</p>
+                
+                <p>"Boleh duduk di sini?" tanyanya. Sari menoleh. Tersenyum. "Silakan." Sejak hari itu, perpustakaan menjadi tempat paling berharga bagi Bruhh. Duduk bersebelahan dengan Sari. Diam-diam membaca buku sambil sesekali melirik.</p>
+                
+                <p>Dua bulan kemudian, Bruhh mengumpulkan keberanian. Di bawah pohon beringin halaman sekolah, saat senja berwarna jingga, dia berkata, "Sar, aku suka kamu." Sari menunduk. Pipinya merah. "Aku juga suka kamu, Bh," jawabnya lirih. Itu adalah hari terindah dalam hidup Bruhh.</p>
+                
+                <p>Mereka jalan berdua. Berbagi cerita. Berbagi mimpi. Sari bercita-cita menjadi dokter. Bruhh ingin menjadi arsitek. "Kita akan sukses sama-sama, ya," kata Sari. "Iya," jawab Bruhh. "Janji."</p>
+                
+                <p>Tapi janji tidak selalu ditepati. Sari sakit. Awalnya hanya batuk. Lalu demam. Lalu tidak masuk sekolah berminggu-minggu. Bruhh menjenguknya di rumah. Setiap hari. Membawakan buku dan makanan kesukaannya.</p>
+                
+                <p>"Kamu nggak usah repot-repot, Bh," kata Sari dengan suara lemah. "Kamu pacarku. Ini bukan repot. Ini tanggung jawab." Sari tersenyum. Tapi senyumnya tidak lagi cerah seperti dulu.</p>
+                
+                <div class="quote">"Diagnosis keluar: leukemia. Dunia Bruhh runtuh. Dia masih SMA. Belum punya uang. Belum punya kekuatan untuk melawan penyakit secanggih itu. Yang dia punya hanyalah doa dan kesetiaan."</div>
+                
+                <p>Sari meninggal pada hari Minggu, saat hujan turun deras. Bruhh tiba di rumah sakit lima menit setelah detak jantung Sari berhenti. Dia memegang tangan Sari yang sudah dingin. Tidak menangis. Hanya diam. Matanya kosong.</p>
+                
+                <p>"Sar... bangun," bisiknya. Tidak ada jawaban. "Janji kita..." suaranya pecah. "Kata kita mau sukses bareng..." Air matanya jatuh. Tumpah ruah.</p>
+                
+                <p>Tiga tahun kemudian, Bruhh masih menyimpan semua kenangan tentang Sari. Foto mereka di perpustakaan. Buku yang pernah Sari baca. Kertas catatan kecil bertuliskan, "Bruhh, aku sayang kamu." Dia tidak lagi menangis setiap malam. Tapi luka itu tetap ada. Bentuknya berbeda. Bukan luka yang menyiksa. Tapi luka yang mengingatkan bahwa dia pernah mencintai. Sungguh-sungguh. Dan kehilangan.</p>
+                
+                <p>"Sampai ketemu lagi, Sar," bisik Bruhh setiap kali dia mengunjungi makam Sari. "Di tempat yang lebih baik."</p>
+            `
+        },
+        4: {
+            title: "Bab 4: Luka yang Diam-diam Menyembuh",
+            content: `
+                <p><strong>Kadang, luka tidak sembuh dengan sendirinya. Luka sembuh karena kamu memilih untuk terus hidup.</strong></p>
+                
+                <p>Bruhh tidak tahu kapan tepatnya dia mulai merasa lebih baik. Mungkin saat dia lulus SMA dan diterima di universitas impiannya. Mungkin saat dia bertemu teman-teman baru yang membuatnya tertawa lagi. Mungkin saat dia berdiri di depan cermin dan menyadari bahwa dia tidak lagi membenci bayangannya sendiri.</p>
+                
+                <p>Yang dia tahu: dia sudah berubah. Tidak lagi anak laki-laki kecil yang ditinggal ayahnya. Tidak lagi remaja yang patah hati karena cinta pertama yang pergi. Dia adalah Bruhh versi sekarang. Tidak sempurna. Tapi utuh.</p>
+                
+                <p>Ada satu hal yang dia pelajari selama bertahun-tahun: <strong>kesedihan tidak harus dihindari. Kadang kesedihan adalah cara kita untuk tetap terhubung dengan orang yang kita cintai.</strong></p>
+                
+                <p>Bruhh mulai menulis. Bukan untuk diterbitkan. Tapi untuk dirinya sendiri. Setiap kali dia rindu pada Sari, dia menulis surat untuknya. Setiap kali dia marah pada ayahnya, dia menulis puisi. Setiap kali dia bersyukur pada nenek dan tante-tantenya, dia menulis catatan kecil. Menulis menjadi terapinya. Kata-kata menjadi pelampung di tengah lautan luka.</p>
+                
+                <div class="quote">"Dan Bruhh belajar bahwa tidak apa-apa untuk tidak baik-baik saja. Tidak apa-apa untuk menangis di tengah keramaian. Tidak apa-apa untuk pulang lebih awal karena dadanya terasa sesak. Karena itulah artinya menjadi manusia. Merasa. Jatuh. Bangun lagi."</div>
+                
+                <p>Perlahan, Bruhh mulai keluar dari cangkangnya. Dia kembali tersenyum. Bukan senyum palsu. Tapi senyum yang tulus. Senyum yang keluar dari hati yang mulai mengerti bahwa hidup tidak berhenti hanya karena luka.</p>
+            `
+        },
+        5: {
+            title: "Bab 5: Langit Baru untuk Bruhh",
+            content: `
+                <p><strong>Langit sore itu jingga. Tapi bagi Bruhh, warnanya indah.</strong></p>
+                
+                <p>Bruhh berdiri di balkon apartemennya yang sederhana. Langit sore itu jingga keemasan. Angin berhembus pelan. Dia menghela napas. Tiga puluh tahun di dunia. Ditinggal ayah sejak 8 bulan. Dibesarkan oleh nenek dan tante-tantenya. Jatuh cinta untuk pertama kalinya. Kehilangan cinta itu.</p>
+                
+                <p>Dan dia masih di sini. Masih berdiri. Masih bernapas. Masih berusaha. "Mungkin ini yang namanya dewasa," pikirnya. Bukan tentang umur. Bukan tentang ijazah. Bukan tentang uang. Tapi tentang ketahanan. Tentang kemampuan untuk terus melangkah meskipun kakimu terasa berat.</p>
+                
+                <p>Bruhh tersenyum. Langit berubah warna menjadi biru gelap. Bintang mulai muncul satu per satu. Malam itu, Bruhh menulis untuk dirinya sendiri:</p>
+                
+                <div class="quote">"Bruhh, kamu hebat. Kamu melewati semua itu sendirian. Kamu jatuh berkali-kali, tapi kamu selalu bangun. Kamu kehilangan orang-orang yang kamu cintai, tapi kamu tidak pernah berhenti mencintai. Kamu mungkin tidak sempurna. Tapi kamu utuh. Dan itu sudah cukup."</div>
+                
+                <p>Dia menutup buku catatannya. Menatap langit malam yang penuh bintang. <strong>Dan untuk pertama kalinya dalam waktu yang lama, Bruhh merasa damai.</strong></p>
+                
+                <h3 style="margin: 20px 0 10px; text-align: center;">🌟 Epilog</h3>
+                
+                <p>Kisah Bruhh tidak berhenti di sini. Karena kisah hidup tidak pernah benar-benar berakhir. Selama masih ada napas, selama masih ada mimpi, selama masih ada cinta — kisah itu akan terus berlanjut.</p>
+                
+                <p>Bruhh tidak lagi mencari ayahnya. Dia tidak lagi menyesali perceraian yang terjadi 30 tahun lalu. Dia tidak lagi menangisi Sari setiap malam. Bukan karena dia lupa. Tapi karena dia sudah berdamai. Luka bukan lagi sumber rasa sakit. Luka telah menjadi guru. Mengajarkan bahwa hidup ini singkat. Bahwa cinta itu berharga. Bahwa keluarga tidak selalu soal darah — tapi soal siapa yang hadir saat kamu paling membutuhkan.</p>
+                
+                <p>Neneknya mungkin sudah tua. Tante-tantenya mungkin sudah berkeluarga dan sibuk. Tapi mereka tetap rumah bagi Bruhh. Rumah yang tidak pernah pergi. Rumah yang tidak pernah memilih untuk meninggalkan.</p>
+                
+                <p style="text-align: center; margin-top: 40px;"><strong>~ KISAH BRUHH — BERSAMBUNG ~</strong></p>
+                
+                <p style="text-align: center; font-style: italic;">"Langit tak pernah salah memilih warna. Entah itu abu-abu, jingga, atau biru. Semua warna punya waktunya. Dan Bruhh telah memilih warnanya sendiri."</p>
+            `
+        }
+    };
+
+    // ==================== LOGIKA APLIKASI ====================
+    let currentChapter = 1;
+
+    function setBackground(chapter) {
+        document.body.className = `bab${chapter}`;
+    }
+
+    function renderChapter(chapterNum) {
+        const chapter = chapters[chapterNum];
+        if (!chapter) return;
+
+        const pageDiv = document.getElementById('bookPage');
+        pageDiv.classList.remove('page-animate');
+        
+        const prevDisabled = chapterNum === 1 ? 'disabled' : '';
+        const nextDisabled = chapterNum === 5 ? 'disabled' : '';
+        
+        const navButtons = `
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevChapterBtn" ${prevDisabled}>◀ Bab Sebelumnya</button>
+                <button class="nav-btn" id="nextChapterBtn" ${nextDisabled}>Bab Selanjutnya ▶</button>
+            </div>
+        `;
+        
+        pageDiv.innerHTML = `<h2>${chapter.title}</h2>${chapter.content}${navButtons}`;
+        setTimeout(() => pageDiv.classList.add('page-animate'), 10);
+
+        document.querySelectorAll('.chapter-tab').forEach((tab, index) => {
+            if (index + 1 === chapterNum) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+
+        setBackground(chapterNum);
+        currentChapter = chapterNum;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        setTimeout(() => {
+            const prevBtn = document.getElementById('prevChapterBtn');
+            const nextBtn = document.getElementById('nextChapterBtn');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (currentChapter > 1) renderChapter(currentChapter - 1);
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    if (currentChapter < 5) renderChapter(currentChapter + 1);
+                });
+            }
+        }, 50);
+    }
+
+    // ============ INTRO LOGIC ============
+    const introSection = document.getElementById('introSection');
+    const mainContent = document.getElementById('mainContent');
+    const startBtn = document.getElementById('startBtn');
+
+    startBtn.addEventListener('click', () => {
+        introSection.style.transition = 'opacity 0.5s ease';
+        introSection.style.opacity = '0';
+        setTimeout(() => {
+            introSection.style.display = 'none';
+            mainContent.classList.add('show');
+            renderChapter(1);
+        }, 500);
+    });
+
+    document.querySelectorAll('.chapter-tab').forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+            if (mainContent.classList.contains('show')) {
+                renderChapter(index + 1);
+            }
+        });
+    });
+</script>
+</body>
+</html>
